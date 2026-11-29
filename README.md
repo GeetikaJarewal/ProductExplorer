@@ -1,78 +1,79 @@
-# Assignment 2 Starter Project
-
-Welcome to the Assignment 2 Starter Project for Android Development! This repository serves as the official GitHub template starter project for students.
+# Product Explorer
 
 ## Project Overview
 
-This starter project is fully configured and ready to build and run in Android Studio. It includes all required libraries and dependencies for networking, local caching, asynchronous programming, UI development, and image loading. 
+Product Explorer is an Android application developed using Kotlin and Jetpack Compose. It allows users to browse products retrieved from the DummyJSON API, search for products, and save their favourite products locally.
 
-**Note:** This is a starter template, not a completed assignment. You must implement the REST API service, JSON response models, local Room database entities, DAOs, database instances, repositories, ViewModels with StateFlow, and Compose screens yourself.
+The application demonstrates API integration, JSON parsing, local database storage, and the MVVM architecture.
 
----
+## Features
 
-## Supported API Choices
+- **Browse Products:** Retrieve and display products from the DummyJSON API.
+- **Search Products:** Search the loaded products by title.
+- **Favourite Products:** Add products to favourites and remove them when no longer needed.
+- **Local Storage:** Save favourite products using Room Database.
+- **Data Persistence:** Favourite products remain saved even after closing and reopening the application.
+- **Loading and Error Handling:** Display loading indicators and error messages when retrieving products.
 
-You may choose **one** of the following APIs for your assignment:
-1. **DummyJSON Products API** (`https://dummyjson.com/`)
-2. **Rick and Morty API** (`https://rickandmortyapi.com/api/`)
-3. **PokéAPI** (`https://pokeapi.co/api/v2/`)
+## Technologies Used
 
----
+- Kotlin
+- Android Studio
+- Jetpack Compose
+- Material 3
+- Retrofit
+- Gson
+- Room Database
+- Kotlin Coroutines
+- StateFlow
+- MVVM Architecture
 
-## Required Technologies & Libraries
+## API Integration
 
-- **Kotlin** & **Jetpack Compose** (Material 3)
-- **Retrofit** & **Gson Converter** (REST API communication & JSON parsing)
-- **Room** (Local database storage with KSP compilation)
-- **Kotlin Coroutines** & **StateFlow** (Asynchronous programming & reactive UI state)
-- **Navigation Compose** (Screen navigation)
-- **Coil Compose** (Image loading from URLs)
+The application retrieves product information from the DummyJSON API.
 
----
+API Base URL:
 
-## Getting Started in Android Studio
+`https://dummyjson.com/`
 
-1. **Clone or Download** this repository.
-2. **Open Android Studio** and select **Open** (or import project), then choose the project root folder (`Assignment2Template`).
-3. **Sync Gradle**: When prompted, click **Sync Now** to download all required dependencies and configure KSP.
-4. **Run the App**: Connect an Android device or start an emulator and click the **Run** (`▶`) button.
+Endpoint:
 
----
+`GET /products`
 
-## Package Structure
+The API response is converted into Kotlin data classes using Gson.
 
-Your source code is organized into the following package structure under `com.example.assignment2template`:
+## Local Database
 
-```text
-com.example.assignment2template
-│
-├── data
-│   ├── remote
-│   │   ├── api          # Contains RetrofitInstance.kt (Add your API service interface here)
-│   │   └── model        # Add your Retrofit JSON response data classes here
-│   │
-│   ├── local
-│   │   ├── dao          # Add your Room DAO interfaces here
-│   │   ├── entity       # Add your Room Entity data classes here
-│   │   └── database     # Add your Room Database abstract class here
-│   │
-│   └── repository       # Add your Repository classes here
-│
-├── ui
-│   ├── screens          # Add your Compose screens here
-│   ├── components       # Add reusable Compose UI components here
-│   └── theme            # Theme, Color, and Typography definitions (Provided)
-│
-└── viewmodel            # Add your ViewModels with StateFlow here
-```
+Room Database is used to store favourite products locally.
 
----
+The database includes:
 
-## Assignment Instructions & Checklist
+- **ProductEntity:** Defines the product information stored in the database.
+- **ProductDao:** Provides database operations such as inserting, retrieving, and deleting favourite products.
+- **ProductDatabase:** Creates and manages the local database.
 
-- [ ] **API Selection**: Choose one of the 3 supported APIs and update `RetrofitInstance.kt` with the appropriate base URL if needed.
-- [ ] **Network Setup**: Create your Retrofit API interface and data models in `data/remote/`.
-- [ ] **Database Setup**: Create Room Entity classes, DAO interfaces, and the Room database in `data/local/`.
-- [ ] **Repository**: Implement a repository that fetches data from the API and caches/retrieves it from Room.
-- [ ] **ViewModel**: Implement ViewModels exposing `StateFlow` to manage UI state and trigger data loading.
-- [ ] **UI Screens**: Build clean Jetpack Compose screens utilizing Navigation Compose and Coil for displaying images.
+## Architecture
+
+The application follows the Model-View-ViewModel (MVVM) architecture.
+
+- **UI Layer:** Jetpack Compose displays products and handles user interactions.
+- **ViewModel:** Manages application state and coordinates user actions.
+- **Repository:** Connects the remote API and local database.
+- **Data Layer:** Contains Retrofit API services, data models, Room entities, DAO, and database.
+
+## Project Learning Objectives
+
+This project demonstrates practical understanding of:
+
+1. Fetching data from a REST API using Retrofit.
+2. Parsing JSON responses using Gson.
+3. Managing asynchronous operations using Kotlin Coroutines.
+4. Creating and managing a local database using Room.
+5. Implementing reactive UI state using StateFlow.
+6. Applying MVVM architecture in an Android application.
+7. Building user interfaces with Jetpack Compose.
+
+## Developer
+
+Developed as part of the Android Application Development coursework.
+
